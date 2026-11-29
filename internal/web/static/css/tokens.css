@@ -1,0 +1,66 @@
+/*
+ * Tokens do design system (base: DESIGN.md do Notion, awesome-design-md).
+ * Troque os valores aqui para mudar a marca do app inteiro.
+ */
+:root {
+  /* Cor de ação: a única cor estrutural (botão principal, links, item ativo) */
+  --color-primary: #0075de;
+  --color-primary-active: #005bab;
+  --color-secondary: #213183;          /* faixa escura do hero */
+  --color-on-primary: #ffffff;
+
+  /* Superfícies */
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f6f5f4;        /* papel quente: fundo das páginas */
+  --color-surface: #ffffff;
+  --color-hairline: #e6e6e6;
+  --color-input-border: #dddddd;
+
+  /* Texto */
+  --color-ink: rgba(0, 0, 0, 0.95);
+  --color-ink-secondary: #31302e;
+  --color-ink-muted: #615d59;
+  --color-ink-faint: #a39e98;          /* só decorativo: contraste baixo */
+
+  /* Paleta de adesivos: só decoração, nunca botões nem fundos de seção */
+  --accent-sky: #62aef0;
+  --accent-purple: #d6b6f6;
+  --accent-purple-deep: #391c57;
+  --accent-pink: #ff64c8;
+  --accent-orange: #dd5b00;
+  --accent-teal: #2a9d99;
+  --accent-green: #1aae39;
+
+  /* Tipografia */
+  --font-sans: Inter, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Cantos */
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Espaçamento (base 8px) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 28px;
+  --space-xxl: 32px;
+
+  /* Elevação "quase invisível" */
+  --shadow-1:
+    rgba(0, 0, 0, 0.01) 0 0.175px 1.041px,
+    rgba(0, 0, 0, 0.02) 0 0.8px 2.925px,
+    rgba(0, 0, 0, 0.027) 0 2.025px 7.847px,
+    rgba(0, 0, 0, 0.04) 0 4px 18px;
+
+  /* Layout do app: linhas fixas de cima e de baixo */
+  --header-h: 64px;
+  --footer-h: 52px;
+  --sidebar-w: 240px;
+}

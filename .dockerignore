@@ -1,0 +1,9 @@
+.git
+.github
+data
+bin
+*.db
+*.db-*
+docker-compose*.yml
+deploy
+README.md

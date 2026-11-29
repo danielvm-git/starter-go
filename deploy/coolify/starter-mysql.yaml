@@ -1,0 +1,26 @@
+# documentation: https://github.com/danielvm-git/starter-go
+# slogan: Starter Go com layout pronto e MySQL (ex.: HeatWave Always Free da Oracle).
+# tags: go,starter,mysql,heatwave
+# logo: svgs/default.webp
+# port: 8080
+
+# Antes do clique: crie o banco MySQL e anote o DSN.
+# No HeatWave o endpoint é privado, então o Coolify precisa rodar numa VM
+# da mesma VCN, com a porta 3306 liberada só para essa VM.
+#
+# Exemplo de DATABASE_DSN:
+#   app:SENHA@tcp(10.0.1.5:3306)/app?tls=true
+
+services:
+  app:
+    image: ghcr.io/danielvm-git/starter-go:0.1.0-mysql
+    environment:
+      - SERVICE_FQDN_APP_8080
+      - APP_NAME=${APP_NAME:-Starter}
+      - REPO_URL=${REPO_URL:-https://github.com/danielvm-git/starter-go}
+      - DATABASE_DSN=${DATABASE_DSN:?Defina o DATABASE_DSN do MySQL}
+    healthcheck:
+      test: ["CMD", "/app/starter", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

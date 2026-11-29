@@ -1,0 +1,23 @@
+# documentation: https://github.com/danielvm-git/starter-go
+# slogan: Starter Go com layout pronto e SQLite. Sobe com um clique.
+# tags: go,starter,sqlite
+# logo: svgs/default.webp
+# port: 8080
+
+# Template de serviço do Coolify. Usa a imagem publicada pelo CI a cada
+# release (tag vX.Y.Z → ghcr.io/danielvm-git/starter-go:X.Y.Z-sqlite).
+
+services:
+  app:
+    image: ghcr.io/danielvm-git/starter-go:0.1.0-sqlite
+    environment:
+      - SERVICE_FQDN_APP_8080
+      - APP_NAME=${APP_NAME:-Starter}
+      - REPO_URL=${REPO_URL:-https://github.com/danielvm-git/starter-go}
+    volumes:
+      - starter-data:/data
+    healthcheck:
+      test: ["CMD", "/app/starter", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,11 @@
+# Configuração do big-release: https://github.com/danielvm-git/big-release
+# Mesmo formato dos repositórios bigbase-canary-*.
+# Commits no padrão Conventional Commits decidem a versão:
+#   feat: → minor · fix:/perf: → patch · BREAKING CHANGE → major
+tagFormat: "v${version}"
+initialVersion: "0.1.0"
+
+plugins:
+  - changelog
+  - git
+  - github

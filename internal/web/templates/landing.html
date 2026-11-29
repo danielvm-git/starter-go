@@ -1,0 +1,33 @@
+{{define "landing"}}<!doctype html>
+<html lang="pt-BR">
+<head>
+{{template "head" .}}
+<title>{{.AppName}}</title>
+</head>
+<body class="site">
+  <header class="site-nav">
+    {{template "logo" .}}
+    <span class="spacer"></span>
+    <a class="link-plain" href="/app">Entrar</a>
+    <a class="btn-utility" href="/app">Abrir app</a>
+  </header>
+
+  <main class="hero">
+    <span class="sticker s1" aria-hidden="true"></span>
+    <span class="sticker s2" aria-hidden="true"></span>
+    <span class="sticker s3" aria-hidden="true"></span>
+    <span class="sticker s4" aria-hidden="true"></span>
+
+    <span class="badge-pill">v{{.Version}}</span>
+    <h1>Seu próximo app começa aqui</h1>
+    <p>Layout pronto em Go, SQLite ou MySQL, e deploy no Coolify com um clique.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="/app">Abrir app</a>
+      <a class="btn-secondary" href="{{.RepoURL}}">Ver no GitHub</a>
+    </div>
+  </main>
+
+  <footer class="site-foot">{{template "footer" .}}</footer>
+</body>
+</html>
+{{end}}

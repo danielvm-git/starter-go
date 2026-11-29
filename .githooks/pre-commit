@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# hook-commits (bigpowers): roda o Preflight antes de cada commit.
+# Ative uma vez por clone: git config core.hooksPath .githooks
+set -euo pipefail
+if [ -f scripts/preflight.sh ]; then
+  bash scripts/preflight.sh
+else
+  echo "WARN: sem scripts/preflight.sh — pulando as checagens"
+fi

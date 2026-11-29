@@ -1,0 +1,28 @@
+# Template SQLite: um container só, sem banco externo.
+#
+# Coolify: crie um recurso "Docker Compose" apontando para este repositório.
+#          O Coolify lê SERVICE_FQDN_APP_8080, cria o domínio e o HTTPS.
+# Local:   prefira "make run" ou "make docker" (este arquivo não publica portas,
+#          para não conflitar com o proxy do Coolify).
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        DB: sqlite
+    environment:
+      - SERVICE_FQDN_APP_8080
+      - APP_NAME=${APP_NAME:-Starter}
+      - REPO_URL=${REPO_URL:-https://github.com/danielvm-git/starter-go}
+    volumes:
+      - starter-data:/data
+    healthcheck:
+      test: ["CMD", "/app/starter", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  starter-data:

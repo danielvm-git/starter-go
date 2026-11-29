@@ -1,0 +1,94 @@
+{{define "app"}}<!doctype html>
+<html lang="pt-BR">
+<head>
+{{template "head" .}}
+<title>{{.Page.Title}} · {{.AppName}}</title>
+</head>
+<body class="app">
+<div class="shell" id="shell">
+
+  {{/* Zona 1: topo da sidebar (marca) */}}
+  <div class="sb-head">{{template "logo" .}}</div>
+
+  {{/* Zona 2: barra superior fixa */}}
+  <header class="topbar">
+    <button class="btn-icon" type="button" id="nav-toggle" aria-label="Mostrar ou esconder o menu" aria-controls="sidebar" aria-expanded="true">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15"/></svg>
+    </button>
+    <label class="search">
+      <span class="sr-only">Buscar no menu</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="menu-search" placeholder="Buscar no menu" autocomplete="off">
+    </label>
+    <span class="spacer"></span>
+    <a class="btn-utility" href="/">Ver site</a>
+  </header>
+
+  {{/* Zona 3: menu lateral, uma seção por bloco de Menu (internal/web/menu.go) */}}
+  <nav class="sb-nav" id="sidebar" aria-label="Menu principal">
+    {{range .Nav}}
+    <div class="sb-section">
+      <div class="sb-label">{{.Label}}</div>
+      {{range .Items}}
+      <a class="sb-row{{if .Active}} is-active{{end}}" href="{{.Href}}"{{if .Active}} aria-current="page"{{end}} data-label="{{.Label}}">
+        {{template "icon" .Icon}}<span>{{.Label}}</span>
+      </a>
+      {{end}}
+    </div>
+    {{end}}
+  </nav>
+
+  {{/* Zonas 5 a 8: o canva. Só esta área rola. */}}
+  <main class="canvas" id="conteudo">
+    <div class="crumb">{{if .Section}}{{.Section}} / {{end}}{{.Page.Title}}</div>
+    <h1 class="page-title">{{.Page.Title}}</h1>
+    <article class="card prose">
+      {{range paragraphs .Page.Body}}<p>{{.}}</p>{{end}}
+    </article>
+    {{if not .NotFound}}
+    <p class="hint">Texto vindo da tabela <code>pages</code> (slug <code>{{.Page.Slug}}</code>).</p>
+    {{end}}
+  </main>
+
+  {{/* Zona 4: rodapé da sidebar (perfil) */}}
+  <div class="sb-foot">
+    <span class="avatar" aria-hidden="true">C</span>
+    <span>Convidado</span>
+  </div>
+
+  {{/* Zona 9: rodapé fixo */}}
+  <footer class="pagefoot">{{template "footer" .}}</footer>
+</div>
+
+<script>
+(function () {
+  var shell = document.getElementById('shell');
+  var toggle = document.getElementById('nav-toggle');
+  var mobile = window.matchMedia('(max-width: 767px)');
+  // No celular o menu começa fechado; no desktop, aberto.
+  toggle.setAttribute('aria-expanded', String(!mobile.matches));
+  toggle.addEventListener('click', function () {
+    var expanded = mobile.matches
+      ? shell.classList.toggle('nav-open')
+      : !shell.classList.toggle('nav-closed');
+    toggle.setAttribute('aria-expanded', String(expanded));
+  });
+
+  var search = document.getElementById('menu-search');
+  search.addEventListener('input', function () {
+    var q = search.value.trim().toLowerCase();
+    document.querySelectorAll('.sb-section').forEach(function (sec) {
+      var visible = 0;
+      sec.querySelectorAll('.sb-row').forEach(function (row) {
+        var hit = row.dataset.label.toLowerCase().indexOf(q) !== -1;
+        row.hidden = !hit;
+        if (hit) visible++;
+      });
+      sec.hidden = visible === 0;
+    });
+  });
+})();
+</script>
+</body>
+</html>
+{{end}}

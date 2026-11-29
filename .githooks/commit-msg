@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Recusa commits fora do Conventional Commits ou com atribuição de IA.
+# Ative uma vez por clone: git config core.hooksPath .githooks
+set -euo pipefail
+bash scripts/check-commits.sh --file "$1"

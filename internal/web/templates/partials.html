@@ -1,0 +1,38 @@
+{{define "head"}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/css/tokens.css?v={{.Version}}">
+<link rel="stylesheet" href="/static/css/app.css?v={{.Version}}">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+{{end}}
+
+{{define "logo"}}
+<a class="logo" href="/">
+  <span class="logo-mark" aria-hidden="true">{{initial .AppName}}</span>
+  <span class="logo-name">{{.AppName}}</span>
+</a>
+{{end}}
+
+{{/* Zona 9: rodapé. Igual na landing e no app. */}}
+{{define "footer"}}
+<span>© {{.Year}} {{.AppName}}</span>
+<span class="muted">v{{.Version}}</span>
+<span class="spacer"></span>
+<span class="hide-sm">Built with BigPowers</span>
+<a href="{{.RepoURL}}">GitHub</a>
+<a href="{{.RepoURL}}/blob/main/CHANGELOG.md">Changelog</a>
+{{end}}
+
+{{/* Ícones do menu. Para um ícone novo, adicione um "else if" com o SVG. */}}
+{{define "icon"}}
+{{- if eq . "home" -}}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 10v10h4.5v-5h3v5H18V10"/></svg>
+{{- else if eq . "info" -}}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.5"/></svg>
+{{- else -}}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg>
+{{- end -}}
+{{end}}
