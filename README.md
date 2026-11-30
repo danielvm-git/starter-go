@@ -160,3 +160,7 @@ internal/web/           rotas, menu, templates e CSS (tudo embutido no binário)
 deploy/coolify/         templates de serviço do Coolify
 Dockerfile              imagem distroless; --build-arg DB=sqlite|mysql
 ```
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
